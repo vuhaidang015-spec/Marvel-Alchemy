@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marvel Alchemy</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MARVEL <b>ALCHEMY</b><small>THE MULTIVERSE DISCOVERY GAME</small></span></a>
+  <div class="top-stats">
+    <div class="stat"><span class="stat-label">ĐÃ KHÁM PHÁ</span><strong id="discoveredCount">8</strong></div>
+    <div class="stat"><span class="stat-label">NHÂN VẬT</span><strong id="characterCount">0</strong></div>
+    <div class="progress-wrap"><div class="progress-label"><span>TIẾN TRÌNH</span><span id="progressText">0%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+  </div>
+</header>
+<main class="layout">
+  <aside class="sidebar">
+    <div class="side-head"><div><span class="eyebrow">BỘ SƯU TẬP</span><h2>Nguyên tố</h2></div><span class="counter" id="elementCounter">8</span></div>
+    <label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Tìm yếu tố..."></label>
+    <div class="filter-row"><button class="filter active" data-filter="all">Tất cả</button><button class="filter" data-filter="base">Cơ bản</button><button class="filter" data-filter="character">Nhân vật</button><button class="filter" data-filter="event">Sự kiện</button><button class="filter" data-filter="advanced">Nâng cao</button></div>
+    <div id="inventory" class="inventory"></div>
+    <div class="sidebar-tip"><span>✦</span><p><b>Mẹo khám phá</b><br>Kéo một yếu tố vào bàn, rồi thả yếu tố thứ hai lên nó để kết hợp.</p></div>
+  </aside>
+  <section class="game-area">
+    <section class="gacha-panel" id="gachaPanel">
+      <button type="button" class="gacha-collapse-btn" id="toggleGachaPanel" aria-expanded="true">Ẩn khu vực Gacha −</button>
+      <div id="gachaContent">
+      <div class="gacha-lock" id="gachaLock" role="status"></div>
+      <div class="gacha-heading"><div><span class="eyebrow">MULTIVERSE SUMMON</span><h2>Gacha nguyên tố</h2><p>Chế tạo thành công nhận 100 điểm Marvel • 1.000 điểm cho 10 lượt.</p></div><div class="marvel-points"><span>✦ ĐIỂM MARVEL</span><strong id="marvelPoints">0</strong></div></div>
+      <div class="banner-tabs"><button class="banner-tab active" data-banner="normal">Banner thường</button><button class="banner-tab limited-tab" data-banner="limited">Banner Limited</button></div>
+      <div class="banner-stage" id="bannerStage"><img id="bannerArtwork" alt="Ảnh banner gacha" hidden><div class="banner-placeholder" id="bannerPlaceholder"><span>✦</span><b>YOUR BANNER ART</b><small>Thêm ảnh banner trong Quản lý nội dung</small></div><div class="banner-copy"><span id="bannerTag">PERMANENT SUMMON</span><h3 id="bannerTitle">Marvel Collection</h3><p id="bannerSubtitle">Khám phá các nguyên tố trong đa vũ trụ.</p></div></div>
+      <div class="gacha-actions"><button id="pullTenBtn" class="pull-btn">✦ GACHA 10 LẦN <span>1.000 điểm</span></button><small id="gachaHint">Chọn banner rồi thực hiện 10 lượt.</small></div>
+      <div class="gacha-results" id="gachaResults"><span>Kết quả gacha sẽ xuất hiện tại đây.</span></div>
+      </div>
+    </section>
+    <div class="workspace-head"><div><span class="eyebrow">PHÒNG THÍ NGHIỆM</span><h1>Khu vực khám phá</h1><p>Kết hợp các yếu tố để mở khóa vũ trụ Marvel.</p></div><div class="workspace-actions"><button id="hintBtn" class="ghost-btn">✧ Gợi ý</button><button id="clearBtn" class="ghost-btn">Dọn khu vực</button></div></div>
+    <div id="workspace" class="workspace"><div class="empty-state" id="emptyState"><div class="empty-orbit">✦</div><h3>Bắt đầu khám phá</h3><p>Kéo yếu tố từ bộ sưu tập bên trái vào đây<br>hoặc nhấn vào yếu tố để thêm nhanh.</p></div></div>
+    <div class="workspace-footer"><span><i class="live-dot"></i> PHÒNG THÍ NGHIỆM ĐANG HOẠT ĐỘNG</span><span id="workspaceCount">0 yếu tố trong khu vực</span></div>
+    <section class="player-dictionary" id="playerDictionary"><div class="player-dictionary-head"><div><span class="eyebrow">HỒ SƠ ĐỘI NHÓM</span><h2>Từ điển đội</h2><p>Các đội và thành viên đã được khám phá.</p></div><button type="button" class="dictionary-collapse-btn" id="toggleDictionaryPanel" aria-expanded="true">Ẩn từ điển −</button></div><div id="dictionaryContent"><div id="playerTeamsList" class="player-teams-list"></div></div></section>
+  </section>
+  <aside class="rightbar">
+    <div class="side-head"><div><span class="eyebrow">HỒ SƠ ĐA VŨ TRỤ</span><h2>Khám phá gần đây</h2></div></div>
+    <div id="recentList" class="recent-list"><div class="right-empty">Những khám phá mới sẽ xuất hiện tại đây.</div></div>
+    <section class="manager">
+      <div class="manager-title">
+        <span class="eyebrow">CÔNG CỤ QUẢN TRỊ</span><h2>Quản lý nội dung</h2>
+        <p>Giao diện quản trị được chia thành từng nhóm. Mở nhóm cần dùng để chỉnh sửa.</p>
+      </div>
+      <div class="admin-quicknote">⚙️ <span><b>Khu vực Admin</b><small>Chọn một mục bên dưới để bắt đầu.</small></span></div>
+      <details class="admin-group" open><summary><span class="admin-group-icon">🛡</span><span>Quản lý đội & từ điển</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">
+      <form id="teamForm" class="manage-form">
+        <h3>＋ Tạo đội mới</h3>
+        <label>Tên đội<input id="teamName" required maxlength="45" placeholder="Ví dụ: Guardians of the Galaxy"></label>
+        <label>Chọn nhân vật (giữ Ctrl hoặc Cmd để chọn nhiều)<select id="teamMembers" multiple size="7"></select></label>
+        <button class="primary-btn" type="submit">Tạo đội và lưu thành viên</button>
+        <small class="manager-note">Có thể tạo nhiều đội và tự chọn nhân vật trong kho. Người chơi sẽ xem đội ở khu vực Từ điển.</small>
+      </form>
+      <form id="dictionaryAddForm" class="manage-form">
+        <h3>＋ Bổ sung nhân vật vào từ điển</h3>
+        <label>Chọn đội<select id="dictionaryTeamTarget"></select></label>
+        <label>Chọn nhân vật<select id="dictionaryCharacterTarget"></select></label>
+        <button class="primary-btn" type="submit">Thêm nhân vật vào từ điển</button>
+        <small class="manager-note">Nhân vật được thêm sẽ xuất hiện ngay trong từ điển người chơi và bộ sưu tập đã khám phá.</small>
+      </form>
+      <div class="manage-form"><h3>− Xóa đội tự tạo</h3><label>Chọn đội<select id="deleteTeamTarget"></select></label><button id="deleteTeamBtn" class="ghost-btn full-btn" type="button">Xóa đội đã chọn</button></div>
+      <p id="teamAdminStatus" class="manager-note"></p>
+</div></details>\n      <details class="admin-group"><summary><span class="admin-group-icon">👤</span><span>Nhân vật & sự kiện</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">      <form id="characterForm" class="manage-form">
+        <h3>＋ Thêm nhân vật / sự kiện</h3>
+        <label>Tên hiển thị<input id="newName" required maxlength="45" placeholder="Ví dụ: Doctor Strange"></label>
+        <label>Loại<select id="newKind"><option value="character">Nhân vật</option><option value="event">Sự kiện / đội nhóm</option></select></label>
+        <label>Mô tả<textarea id="newDescription" rows="2" placeholder="Thông tin ngắn về nhân vật..."></textarea></label>
+        <label>Ảnh chân dung<input id="newImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label class="checkline"><input id="newLimited" type="checkbox"> Nhân vật / sự kiện Limited</label><label class="checkline"><input id="newAvenger" type="checkbox"> Thêm vào danh mục Avengers</label>
+        <button class="primary-btn" type="submit">Thêm vào kho dữ liệu</button>
+      </form>
+      <form id="deleteCharacterForm" class="manage-form">
+        <h3>− Xóa nhân vật / sự kiện</h3>
+        <label>Chọn nhân vật hoặc sự kiện<select id="deleteCharacterTarget"></select></label>
+        <button class="ghost-btn full-btn" type="submit">Xóa nhân vật đã chọn</button>
+        <small class="manager-note">Xóa khỏi kho và loại bỏ các công thức có liên quan.</small>
+      </form>
+</div></details>\n      <details class="admin-group"><summary><span class="admin-group-icon">🧪</span><span>Nguyên tố</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">      <form id="baseElementForm" class="manage-form">
+        <h3>＋ Thêm nguyên tố cơ bản</h3>
+        <label>Tên nguyên tố<input id="baseElementName" required maxlength="45" placeholder="Ví dụ: Vibranium"></label>
+        <label>Mô tả<textarea id="baseElementDescription" rows="2" placeholder="Mô tả nguyên tố..."></textarea></label>
+        <label>Emoji (nếu không dùng ảnh)<input id="baseElementEmoji" maxlength="8" placeholder="🧬"></label>
+        <label>Ảnh nguyên tố<input id="baseElementImage" type="file" accept="image/*"></label>
+        <button class="primary-btn" type="submit">Thêm nguyên tố vào kho</button>
+      </form>
+      <form id="advancedElementForm" class="manage-form">
+        <h3>✦ Tự thêm nguyên tố nâng cao</h3>
+        <label>Tên nguyên tố<input id="advancedElementName" required maxlength="45" placeholder="Ví dụ: Đa vũ trụ, Celestial..."></label>
+        <label>Mô tả<textarea id="advancedElementDescription" rows="2" placeholder="Mô tả nguyên tố nâng cao..."></textarea></label>
+        <label>Nguyên tố cơ bản thứ nhất<select id="advancedIngredientA" required></select></label>
+        <label>Nguyên tố cơ bản thứ hai<select id="advancedIngredientB" required></select></label>
+        <label>Emoji (nếu không dùng ảnh)<input id="advancedElementEmoji" maxlength="8" placeholder="🌌"></label>
+        <label>Ảnh nguyên tố<input id="advancedElementImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="primary-btn" type="submit">Thêm nguyên tố nâng cao</button>
+        <small class="manager-note">Nguyên tố nâng cao được chế tạo bằng cách kết hợp hai nguyên tố cơ bản; ảnh hoặc emoji đều được.</small>
+      </form>
+      <form id="deleteAdvancedElementForm" class="manage-form">
+        <h3>− Xóa nguyên tố nâng cao</h3>
+        <label>Chọn nguyên tố nâng cao<select id="deleteAdvancedElementTarget"></select></label>
+        <button class="ghost-btn full-btn" type="submit">Xóa nguyên tố nâng cao đã chọn</button>
+        <small class="manager-note">Nguyên tố sẽ bị xóa khỏi kho và công thức sử dụng nó cũng sẽ bị xóa.</small>
+      </form>
+      <form id="deleteBaseElementForm" class="manage-form">
+        <h3>− Xóa nguyên tố cơ bản</h3>
+        <label>Chọn nguyên tố<select id="deleteBaseElementTarget"></select></label>
+        <button class="ghost-btn full-btn" type="submit">Xóa nguyên tố đã chọn</button>
+        <small class="manager-note">Công thức có dùng nguyên tố này cũng sẽ bị xóa.</small>
+      </form>
+</div></details>\n      <details class="admin-group"><summary><span class="admin-group-icon">🖼</span><span>Hình ảnh & hiển thị</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">      <form id="baseImageForm" class="manage-form">
+        <h3>▣ Tùy chỉnh ảnh nguyên tố gốc</h3>
+        <label>Chọn nguyên tố<select id="baseImageTarget"></select></label>
+        <label>Ảnh riêng của bạn<input id="baseImageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="primary-btn" type="submit">Cập nhật ảnh nguyên tố</button>
+      </form>
+      <form id="editImageForm" class="manage-form">
+        <h3>✎ Sửa ảnh nhân vật / nguyên tố</h3>
+        <label>Chọn đối tượng<select id="editImageTarget"></select></label>
+        <label>Chọn ảnh mới<input id="editImageFile" type="file" accept="image/*"></label>
+        <button class="primary-btn" type="submit">Lưu ảnh mới</button>
+        <button class="ghost-btn full-btn" id="removeImageBtn" type="button">Xóa ảnh riêng, dùng ảnh mặc định</button>
+      </form>
+
+</div></details>\n      <details class="admin-group"><summary><span class="admin-group-icon">⚗</span><span>Công thức chế tạo</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">      <form id="recipeForm" class="manage-form">
+        <h3>⚗ Tạo công thức kết hợp</h3>
+        <label>Nguyên tố thứ nhất<select id="ingredientA" required></select></label>
+        <label>Nguyên tố thứ hai<select id="ingredientB" required></select></label>
+        <label>Kết quả mở khóa<select id="recipeResult" required></select></label>
+        <button class="primary-btn" type="submit">Lưu công thức</button>
+      </form>
+      <form id="editRecipeForm" class="manage-form">
+        <h3>✎ Sửa / xóa công thức</h3>
+        <label>Chọn công thức<select id="editRecipeTarget"></select></label>
+        <label>Nguyên tố thứ nhất<select id="editIngredientA"></select></label>
+        <label>Nguyên tố thứ hai<select id="editIngredientB"></select></label>
+        <label>Kết quả<select id="editRecipeResult"></select></label>
+        <button class="primary-btn" type="submit">Cập nhật công thức</button>
+        <button class="ghost-btn full-btn" id="deleteRecipeBtn" type="button">Xóa công thức này</button>
+      </form>
+</div></details>\n      <details class="admin-group"><summary><span class="admin-group-icon">✦</span><span>Gacha & Banner</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">      <form id="gachaPoolForm" class="manage-form">
+        <h3>✦ Chọn nguyên tố hiện có vào Banner Gacha</h3>
+        <label>Chọn banner<select id="gachaPoolTarget"><option value="normal">Banner thường</option><option value="limited">Banner Limited</option></select></label>
+        <label>Chọn nguyên tố (giữ Ctrl hoặc Cmd để chọn nhiều)<select id="gachaPoolElements" multiple size="8"></select></label>
+        <button class="primary-btn" type="submit">Thêm nguyên tố đã chọn vào banner</button>
+        <small class="manager-note">Chọn nguyên tố đã có trong kho. Có thể đưa cùng một nguyên tố vào cả hai banner. Danh sách banner được lưu riêng.</small>
+        <div id="gachaPoolCurrent" class="manager-note"></div>
+      </form>
+      <form id="limitedElementForm" class="manage-form"><h3>✦ Thêm nguyên tố Limited cho Gacha</h3>
+        <label>Tên nguyên tố<input id="limitedElementName" required maxlength="45" placeholder="Ví dụ: Phoenix Force"></label>
+        <label>Mô tả<textarea id="limitedElementDescription" rows="2" placeholder="Mô tả nguyên tố limited..."></textarea></label>
+        <label>Emoji (nếu không dùng ảnh)<input id="limitedElementEmoji" maxlength="8" placeholder="🔥"></label>
+        <label>Ảnh nguyên tố<input id="limitedElementImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="primary-btn" type="submit">Thêm vào banner Limited</button></form>
+      <form id="bannerImageForm" class="manage-form"><h3>▣ Tùy chỉnh ảnh banner Gacha</h3>
+        <label>Banner<select id="bannerImageTarget"><option value="normal">Banner thường</option><option value="limited">Banner Limited</option></select></label>
+        <label>Ảnh banner<input id="bannerImageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="primary-btn" type="submit">Lưu ảnh banner</button><small class="manager-note">Ảnh banner được lưu trên trình duyệt này.</small></form>
+</div></details>\n      <details class="admin-group admin-data-group"><summary><span class="admin-group-icon">💾</span><span>Sao lưu & dữ liệu</span><span class="admin-chevron">⌄</span></summary><div class="admin-group-body">      <div class="manager-note">Dữ liệu và ảnh bạn thêm được lưu trên trình duyệt hiện tại. Hãy dùng ảnh vừa phải để tránh đầy bộ nhớ.</div>
+      <button id="exportBtn" class="ghost-btn full-btn">Xuất dữ liệu dự phòng (.json)</button>
+      <label class="import-label">Nhập dữ liệu đã sao lưu<input id="importFile" type="file" accept="application/json"></label>
+    </section></div></details>\n    </section>
+    <button id="resetBtn" class="reset-btn">↻ Đặt lại tiến trình khám phá</button>
+  </aside>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="detailModal" class="modal hidden"><div class="modal-backdrop" data-close="true"></div><section class="detail-card"><button class="modal-close" id="closeModal">×</button><div class="detail-art" id="detailArt"></div><div class="detail-copy"><span class="eyebrow" id="detailType"></span><h2 id="detailName"></h2><p id="detailDescription"></p><button class="ghost-btn zoom-image-btn" id="zoomImageBtn" type="button">Phóng to ảnh</button></div></section></div>
+<script src="script.js"></script>
+</body></html>
